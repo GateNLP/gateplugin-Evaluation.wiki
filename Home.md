@@ -2,6 +2,12 @@ The GATE Evaluation plugin provides an API and resources to evaluate tagging, cl
 
 TBD
 
+[[Evaluation Measures and Counts]]
+
+[[Using the API]]
+
+[[Confidence Interval Estimates]]
+
 [[EvaluateTagging PR]]
 
 [[AnnotationDifferTagger Class]]
