@@ -34,21 +34,21 @@ List of all the measures and counts:
 * `correctPartial`: the number of responses which partially match an unused target
 * `incorrectStrict`: the number of responses which are coextensive with an unused target but do not match it
 * `incorrectPartial`: the number of responses which are overlapping with an unused target but do not match it
-* `missingStrict`: 
-* `trueMissingStrict`:
-* `missingLenient`: 
-* `trueMissingLenient`:
-* `spuriousStrict`:
-* `trueSpuriousStrict`:
-* `spuriousLenient`:
-* `trueSpuriousLenient`:
-* `singleCorrectStrict`:
-* `singleCorrectLenient`:
-* `precisionStrict`: 
-* `recallStrict`:
-* `FMeasureStrict`:
-* `singleCorrectAccuracy`:
-* `precisionLenient`:
-* `recallLenient`:
-* `FMeasureLenient`:
-* `singleCorrectLenient`:
+* `missingStrict`: the number of targets for which no correct strict response exists
+* `trueMissingStrict`: the number of targets for which no correct strict or incorrect strict response exists
+* `missingLenient`: the number of targets for which no correct strict or correct partial response exists
+* `trueMissingLenient`: the number of targets for which no correct strict, correct partial, incorrect strict or incorrect partial response exists 
+* `spuriousStrict`: the number of responses which are not correct strict 
+* `trueSpuriousStrict`: the number of responses which are not correct strict or incorrect strict
+* `spuriousLenient`: the number of responses which are not correct strict or correct partial
+* `trueSpuriousLenient`: the number of responses which are not correct strict or correct partial or incorrect strict or incorrect partial
+* `singleCorrectStrict`: the number of correct strict responses which do not overlap with any spurious response for their target. This is used to calculate accuracy and making sure that there is no spurious response too prevents responses to get counted as correct where the system created more than one or all possible responses.
+* `singleCorrectLenient`: the number of correct strict or correct partial responses which do not overlap with any spurious response for their target.
+* `precisionStrict`: proportion of responses that are correct strict. If there are no responses, precision is currently defined to be 1.0 (??)
+* `recallStrict`: proportion of targets that are correct strict. If there are no targets, recall is defined to be 0.0 (??)
+* `FMeasureStrict`: The weighted harmonic mean between precisionStrict and recallStrict. When using the API, it is possible to specify the weight `beta`, the default for `beta` used in the output of the PR is 1.0. If both precisionStrict and RecallStrict are zero, then this is defined to be 0.0.
+* `singleCorrectAccuracyStrict`: the proportion of targets that have singleCorrectStrict responses. If there are no targets this is defined to be 0.0.
+* `precisionLenient`: proportion of responses that are correct strict or correct partial. If there are no responses, precision is currently defined to be 1.0 (??)
+* `recallLenient`: proportion of targets that are correct strict or correct partial. If there are no targets, recall is defined to be 0.0 (??)
+* `FMeasureLenient`: The weighted harmonic mean between precisionStrict and recallStrict. When using the API, it is possible to specify the weight `beta`, the default for `beta` used in the output of the PR is 1.0. If both precisionStrict and RecallStrict are zero, then this is defined to be 0.0.
+* `singleCorrectAccuracyLenient`: the proportion of targets that have singleCorrectLenient responses. If there are no targets this is defined to be 0.0.
