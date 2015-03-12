@@ -6,12 +6,12 @@ set, then additional annotations will indicate where the reference annotations a
 in addition there will be annotations for each change between the reference and the response set, e.g. a change from a strict correct reference annotation to a strict partial response annotation. This is done by setting the annotation type to the original annotation type with a suffix that indicates the correctness or change in correctness.
 
 Indicator annotations for the response set have a suffix of the form `_Res_XY` where `XY` is one of the following:
-* CS - correct strict
-* CP - correct partial
-* IS - incorrect strict
-* IP - incorrect partial
-* ML - missing lenient
-* SL - spurious lenient
+* `CS` - correct strict
+* `CP` - correct partial
+* `IS` - incorrect strict
+* `IP` - incorrect partial
+* `ML` - missing lenient
+* `SL` - spurious lenient
 
 Indicator annotations for the reference set have a suffix of the form `_Ref_XY` where `XY` is the same as for the response set.
 
