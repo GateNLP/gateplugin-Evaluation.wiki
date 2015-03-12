@@ -8,6 +8,8 @@ TBD
 
 [[Confidence Interval Estimates]]
 
+[[Suffixes of Indicator Annotations]]
+
 [[EvaluateTagging PR]]
 
 [[AnnotationDifferTagger Class]]
