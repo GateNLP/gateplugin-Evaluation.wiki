@@ -12,6 +12,8 @@ TBD
 
 [[EvaluateTagging PR]]
 
+[[EvaluateTagging4Lists PR]]
+
 [[AnnotationDifferTagger Class]]
 
 [[AnnotationDifferClassification Class]]
