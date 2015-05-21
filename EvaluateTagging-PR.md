@@ -30,6 +30,6 @@ No init time parameters.
 * `scoreFeatureName` (String, if empty, no evaluation by scores): the name of a feature in the response annotations that contains a score (a value that can be converted to double). If that feature is specified then the evaluation will be done according to the `whichThresholds` parameter, including in each evaluation only those annotations where the score is larger or equal than each of the used thresholds. If a `listIdsFeatureName` is specified, then the `scoreFeatureName` is the feature to be used for sorting the annotations in the annotation list.
 `whichThresholds` (One of USE_ALL, USE_ALLROUNDED, USE_11FROM0TO1, USE_21FROM0TO1): specifies which thresholds to use for the evaluation by thresholds:
   * USE_ALL: all scores that occur in any of the response annotations
-  * USE_ALLROUNDED: all scores that occur in any of the response annotations, rounded to two places after the decimal point
+  * USE_ALLROUNDED: all scores that occur in any of the response annotations, rounded to two places after the decimal point. NOTE: the measures shown for one of these values may be different from what you get for the same value using USE_ALL or USE_11FROM0TO1, because this option not only chooses certain thresholds, but also changes the values of the scores it uses by rounding.
   * USE_11FROM0TO1: use the 11 values 0.0, 0.1, ... 1.0
   * USE_21FROM0TO1: use the 21 values 0.0, 0.05, 0.10, 0.15, ... 1,0
