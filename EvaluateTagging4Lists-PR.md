@@ -1,6 +1,6 @@
 This PR evaluates candidate lists against key annotations. Candidate lists are lists of annotations which are all possible responses for a target, usually ordered by some score (e.g. a confidence or a quality score). 
 
-This PR expects that candidate lists are represented in a specific way that is compatible with the way how the [AnnotationGraphs](https://github.com/johann-petrak/gateplugin-AnnotationGraphs AnnotationGraphs AnnotationGraphs) plugin represents multiple annotations linked to by a single annotation. 
+This PR expects that candidate lists are represented in a specific way that is compatible with the way how the [AnnotationGraphs](https://github.com/johann-petrak/gateplugin-AnnotationGraphs "AnnotationGraphs AnnotationGraphs") plugin represents multiple annotations linked to by a single annotation. 
 
 More specifically, the responses are expected to be "list" annotations: each response or list annotation represents a list of "candidate" annotations by a feature which contains a list of the annotation ids of all candidate annotations. For example if the response type is "LookupList" and the "edgeFeatureName" is "ids" then each "LookupList" annotation must contain a feature "ids" which is of type `List<Integer>` which contains the ids of all candidate annotations. The type of the candidate annotations is not relevant except that it should be different from the type of the "list" annotations. 
 
