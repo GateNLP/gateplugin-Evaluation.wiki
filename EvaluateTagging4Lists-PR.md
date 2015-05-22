@@ -1,0 +1,9 @@
+This PR evaluates candidate lists against key annotations. Candidate lists are lists of annotations which are all possible responses for a target, usually ordered by some score (e.g. a confidence or a quality score). 
+
+This PR expects that candidate lists are represented in a specific way that is compatible with the way how the [[https://github.com/johann-petrak/gateplugin-AnnotationGraphs AnnotationGraphs]] plugin represents multiple annotations linked to by a single annotation. 
+
+More specifically, the responses are expected to be "list" annotations: each response or list annotation represents a list of "candidate" annotations by a feature which contains a list of the annotation ids of all candidate annotations. For example if the response type is "LookupList" and the "edgeFeatureName" is "ids" then each "LookupList" annotation must contain a feature "ids" which is of type `List<Integer>` which contains the ids of all candidate annotations. The type of the candidate annotations is not relevant except that it should be different from the type of the "list" annotations. 
+
+Each candidate annotation usually has an additional "score" feature which is expected to contain a Double value that represents the importance of each candidate. The PR will sort each candidate list by the corresponding score value and create measures for specific threshold values for the score or a single threshold value. These measures represent the *best achievable* measures when picking the best response from the list of candidates with a score that is larger or equal than the threshold. 
+
+Alternately the evaluation can be carried out for specific ranks in the list instead of specific scores. This can also be done without specifying a score feature - in that case the existing order of the candidates will be used. 
