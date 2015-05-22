@@ -1,4 +1,16 @@
-TBD
+This PR can be used to calculate tagging measures for the processed documents.
+This PR calculates measures similar to what CorpusQA in the GUI does, but there are a number of differences:
+* Because it is a PR, it is easy to include one or more evaluations into any existing pipeline or create a separate pipeline which runs any number of evaluations.
+* The PR allows to restrict the evaluation to only parts of a document indicated by "containing annotations"
+* The PR can evaluate both the actual responses and a reference set (e.g. the responses of an earlier version of an algorithm or the responses of a reference algorithm).
+* The PR can create annotations ("indicator annotations") which indicate where a corrrect/incorrect etc. response was found
+* If a reference set is used too, the PR can create annotations which indicate how responses changed between the reference and the response set.
+* Unlike corpusQA, the measures include the "true number" of missing and spurious annotations, both for strict and lenient comparison. The corpusQA count of "missing" annotations includes both those cases where a key has no response at all and those where an incorrect response is present (and the correct response is this missing). The "true missing"  count represents just those cases where there is no response at all. In addition to true missing and true spurious counts, this PR also creates counts for incorrect (strict and partial) responses. 
+* The PR can optionally create a TSV output file with all the data per document and over all documents and the plugin includes R scripts to generate additional statistics from those TSV files (see TBD)
+
+NOTE: some planned features are still missing:
+* currently, the PR can only be run single-threaded. 
+* currently, there is no support for evaluating "named NILs" or NIL-clusters.
 
 ## Init Time Parameters ##
 
