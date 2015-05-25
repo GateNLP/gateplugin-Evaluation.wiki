@@ -1,3 +1,5 @@
+NOTE: THE TEXT BELOW IS JUST A PLAN, NOT IMPLEMENTED YET!
+
 This is similar to the GATE ClassificationMeasures class in that it tries to evaluate the agreement between the annotations in two sets with regard to the value in a feature. However, there are important changes in how the  AnnotationDifferClassification class behaves in details:
 
 * Like the AnnotationDifferTagging class, it only does the actual comparison of the annotations and remembers the locations where annotations agree or disagree, but the actual counts are are kept in a separate class, the EvalStatsClassification class, see below.
