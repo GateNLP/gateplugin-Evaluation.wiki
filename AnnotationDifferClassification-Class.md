@@ -1,6 +1,6 @@
 NOTE: THE TEXT BELOW IS JUST A PLAN, NOT IMPLEMENTED YET!
 
-This is similar to the GATE ClassificationMeasures class in that it tries to evaluate the agreement between the annotations in two sets with regard to the value in a feature. However, there are important changes in how the  AnnotationDifferClassification class behaves in details:
+This is similar to the GATE gate.util.ClassificationMeasures class in that it tries to evaluate the agreement between the annotations in two sets with regard to the value in a feature. However, there are important changes in how the  AnnotationDifferClassification class behaves in details:
 
 * Like the AnnotationDifferTagging class, it only does the actual comparison of the annotations and remembers the locations where annotations agree or disagree, but the actual counts are are kept in a separate class, the EvalStatsClassification class, see below.
 * The agreement is measured for coextensive and overlapping annotations (the old class only considered coextensive annotations)
@@ -12,3 +12,5 @@ This is similar to the GATE ClassificationMeasures class in that it tries to eva
 * If there are several response annotations for a target annotation, then this is regarded as disagreement where the response is a special "multiple responses"  value (internally represented as a special Object, printed as "[MULTI]") 
 * Like the AnnotationDifferTagging class, the AnnotationDifferClassification class has methods to create annotations in some annotation set that contain information about agreeing or non-agreeing pairs, and in addition annotations that represent the MISSING and MULTI response situations.
 * All counts and measures are accessible from an EvalStatsClassification obejct.
+
+UPDATE: the AnnotationDifferClassification class should not do all that work - the actual tracking of counts, calculation of measures should be handled by EvalStatsClassification and related classes. The "by threshold" class should represent score-based ROC curves instead of P/R curves as for tagging. 
