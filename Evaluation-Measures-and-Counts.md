@@ -44,11 +44,11 @@ List of all the measures and counts:
 * `trueSpuriousLenient`: the number of responses which are not correct strict or correct partial or incorrect strict or incorrect partial
 * `singleCorrectStrict`: the number of correct strict responses which do not overlap with any spurious response for their target. This is used to calculate accuracy and making sure that there is no spurious response too prevents responses to get counted as correct where the system created more than one or all possible responses.
 * `singleCorrectLenient`: the number of correct strict or correct partial responses which do not overlap with any spurious response for their target.
-* `precisionStrict`: proportion of responses that are correct strict. If there are no responses, precision is currently defined to be 1.0 (??)
-* `recallStrict`: proportion of targets that are correct strict. If there are no targets, recall is defined to be 0.0 (??)
-* `FMeasureStrict`: The weighted harmonic mean between precisionStrict and recallStrict. When using the API, it is possible to specify the weight `beta`, the default for `beta` used in the output of the PR is 1.0. If both precisionStrict and RecallStrict are zero, then this is defined to be 0.0.
+* `precisionStrict`: proportion of responses that are correct strict. If there are no responses, precision is 1.0 if there are no targets and 0.0 otherwise.
+* `recallStrict`: proportion of targets that are correct strict. If there are no targets, recall is 1.0 if there are no responses and 0.0 otherwise.
+* `FMeasureStrict`: The weighted harmonic mean between `precisionStrict` and `recallStrict`. When using the API, it is possible to specify the weight `beta`, the default for `beta` used in the output of the PR is 1.0. If both `precisionStrict` and `recallStrict` are zero, then this is defined to be 0.0.
 * `singleCorrectAccuracyStrict`: the proportion of targets that have singleCorrectStrict responses. If there are no targets this is defined to be 0.0.
-* `precisionLenient`: proportion of responses that are correct strict or correct partial. If there are no responses, precision is currently defined to be 1.0 (??)
-* `recallLenient`: proportion of targets that are correct strict or correct partial. If there are no targets, recall is defined to be 0.0 (??)
-* `FMeasureLenient`: The weighted harmonic mean between precisionStrict and recallStrict. When using the API, it is possible to specify the weight `beta`, the default for `beta` used in the output of the PR is 1.0. If both precisionStrict and RecallStrict are zero, then this is defined to be 0.0.
-* `singleCorrectAccuracyLenient`: the proportion of targets that have singleCorrectLenient responses. If there are no targets this is defined to be 0.0.
+* `precisionLenient`: proportion of responses that are correct strict or correct partial. If there are no responses, precision is 1.0 if there are no targets and 0.0 otherwise.
+* `recallLenient`: proportion of targets that are correct strict or correct partial. If there are no targets, recall is 1.0 if there are no responses and 0.0 otherwise.
+* `FMeasureLenient`: The weighted harmonic mean between `precisionStrict` and `recallStrict`. When using the API, it is possible to specify the weight `beta`, the default for `beta` used in the output of the PR is 1.0. If both `precisionLenient` and `recallLenient` are zero, then this is defined to be 0.0.
+* `singleCorrectAccuracyLenient`: the proportion of targets that have `singleCorrectLenient` responses. If there are no targets this is defined to be 0.0.
