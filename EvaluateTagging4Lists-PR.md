@@ -53,19 +53,10 @@ NOTE: If a parameter of type String is "expandable" then it can contain variable
 
 If an output directory URL or output directory string is specified, running this PR will create two tab-separated files with the names `<outputdirectory>/<evaluationId>.tsv` and `<outputdirectory>/<evaluationId>-matches.tsv`.
 
-The `<evaluationId>.tsv` file has the following columns:
-* `evaluationId`
-* `evaluationType`
-* `docName`
-* `setName`
-* `annotationType`
-* `threshold`
-* `precisionStrict`
-* `recallStrict`
-* `F1Strict`
-* `accuracyStrict`
-* `precisionLenient`
-* `recallLenient`
-* `F1Lenient`
-* `accuracyLenient`
-* Counts: targets, responses, ...
+The `<evaluationId>.tsv` file has the following columns, followed by all the columns with the measures and counts:
+* `evaluationId`: evaluationID specified for the PR. This allows to merge the TSV files of several evaluations into one file and later still identify which rows belong to which evaluation.
+* `evaluationType`: one file can contain rows for different kinds of evaluation and the value in this column identifies which evaluation this row is about. See below for what each value means.
+* `docName`: For some evaluations, the TSV file contains per-document statistics, this column contains the document name. Rows for statistics over all documents contain the value `[doc:all:micro]` for micro-averaged statistics, and `[doc:all:macro]` for macro-averaged (over documents) statistics.
+* `setName`: the name of the response annotation set. This allows to combine rows in one file where annotations in different response sets are compared.
+* `annotationType`: the annotation type if it is the same for both the key and response sets, or the annotation specification (as specified for the PR).
+* `threshold`: the threshold for the rank or score: some evaluations show the statistics for any response up to a certain threshold for the rank or score. 
