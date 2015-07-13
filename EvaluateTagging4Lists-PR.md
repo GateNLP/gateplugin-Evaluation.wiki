@@ -48,3 +48,5 @@ NOTE: If a parameter of type String is "expandable" then it can contain variable
   * USE_RANKS_11FROM0TO50: use ranks 0,5,10,15,..45,50 instead of scores 
   * USE_RANKS_11FROM0to100: use ranks 0,10,20,...,90,100
   * USE_RANKS_ALL: use all ranks found in any of the candidate lists
+
+## Output TSV files
