@@ -71,5 +71,5 @@ The `<evaluationId-matches>.tsv` file has the following columns:
 * `nrKeys`: the number of keys that overlap with the list annotation (in some situations this may be different from the number of keys that overlap with any of the candidate annotations)
 * `rankOfStrictMatch`: the rank (0..nrCands-1) of the candidate with the lowest rank smaller than any other rank of a strict or partial match that is a strict match with any one of the keys. This is -1 if there is no strict match and for rows where there is no matching key.
 * `rankOfPartialMatch`: the rank of the candidate with the lowest rank of a partial match. This is -1 if there is no partial match and for rows where there is no matching key.
-* `scoreAtStrictMatch`: the value of the score feature for the candidate that had the strict match. 
-* `scoreAtPartialMatch`: 
+* `scoreAtStrictMatch`: the value of the score feature for the candidate that had the strict match. This is `NaN` if there is a partial match but no strict match. -Infinity if there is no matching key or no strict and no partial match (so -Infinity is used for rows which are not used for the disambiguation accuracy statistics)
+* `scoreAtPartialMatch`: same as `scoreAtStrictMatch` but for partial matches.
