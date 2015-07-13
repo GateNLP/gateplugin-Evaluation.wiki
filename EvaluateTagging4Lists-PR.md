@@ -50,3 +50,22 @@ NOTE: If a parameter of type String is "expandable" then it can contain variable
   * USE_RANKS_ALL: use all ranks found in any of the candidate lists
 
 ## Output TSV files
+
+If an output directory URL or output directory string is specified, running this PR will create two tab-separated files with the names `<outputdirectory>/<evaluationId>.tsv` and `<outputdirectory>/<evaluationId>-matches.tsv`.
+
+The `<evaluationId>.tsv` file has the following columns:
+* `evaluationId`
+* `evaluationType`
+* `docName`
+* `setName`
+* `annotationType`
+* `threshold`
+* `precisionStrict`
+* `recallStrict`
+* `F1Strict`
+* `accuracyStrict`
+* `precisionLenient`
+* `recallLenient`
+* `F1Lenient`
+* `accuracyLenient`
+* Counts: targets, responses, ...
