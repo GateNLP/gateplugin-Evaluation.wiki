@@ -60,3 +60,16 @@ The `<evaluationId>.tsv` file has the following columns, followed by all the col
 * `setName`: the name of the response annotation set. This allows to combine rows in one file where annotations in different response sets are compared.
 * `annotationType`: the annotation type if it is the same for both the key and response sets, or the annotation specification (as specified for the PR).
 * `threshold`: the threshold for the rank or score: some evaluations show the statistics for any response up to a certain threshold for the rank or score. If this is an integer, it is a rank threshold, if it is a float, it is a score threshold. In addition the following special values are used: `NaN` is used to identify a line where the best score is used for each list, no matter what the actual score is. `-Infinity` is used for rows with the smallest possible score threshold. The value Integer.MAX_VALUE (2147483647) is used for rows with the largest possible rank threshold.
+
+The `<evaluationId-matches>.tsv` file has the following columns:
+* `evaluationId`: as above 
+* `evaluationType`: as above
+* `annotationId`: the annotation id of the list annotation, to identify which annotation the row belongs to
+* `docName`: as above
+* `setName`: as above
+* `annotationType`: as above
+* `nrKeys`: the number of keys that overlap with the list annotation (in some situations this may be different from the number of keys that overlap with any of the candidate annotations)
+* `rankOfStrictMatch`: the rank (0..nrCands-1) of the candidate with the lowest rank smaller than any other rank of a strict or partial match that is a strict match with any one of the keys. This is -1 if there is no strict match and for rows where there is no matching key.
+* `rankOfPartialMatch`: the rank of the candidate with the lowest rank of a partial match. This is -1 if there is no partial match and for rows where there is no matching key.
+* `scoreAtStrictMatch`: the value of the score feature for the candidate that had the strict match. 
+* `scoreAtPartialMatch`: 
